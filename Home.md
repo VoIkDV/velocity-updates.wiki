@@ -4,12 +4,17 @@ Velocity Plugins documentation hub! This is the central location for documentati
 ## Available Plugins
 🎭 [Masks Plugin](https://github.com/Volkoff0/velocity-updates/wiki/Masks-Home)
 A powerful and flexible mask system with progression, missions, and custom effects.
+
 Features:
 
 Level-based progression system
+
 Custom missions and effects
+
 Mystery mask system
+
 Rich developer API
+
 Event integration
 
 🔗 Important Links
