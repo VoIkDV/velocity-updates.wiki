@@ -8,15 +8,11 @@ A powerful and flexible mask system with progression, missions, and custom effec
 Features:
 
 Level-based progression system
-
 Custom missions and effects
-
 Mystery mask system
-
 Rich developer API
-
 Event integration
 
 🔗 Important Links
 
-Discord: [Join our community](https://discord.gg/jftznD8gb5)
+Discord: [link](https://discord.gg/jftznD8gb5)
