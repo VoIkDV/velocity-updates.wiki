@@ -200,7 +200,7 @@ progress-bar:
 ```
 
 Controls how the progress bar appears in mask lore.
-![Progress Bar](https://gyazo.com/252eeabea577a38ddaf0d70c61b24db7)
+[Progress Bar](https://gyazo.com/252eeabea577a38ddaf0d70c61b24db7)
 
 ### Mission Lore Configuration
 
