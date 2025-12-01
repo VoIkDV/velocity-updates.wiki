@@ -60,7 +60,7 @@ Masks are special wearable items that:
 
 - **Minecraft Version**: 1.8, 1.13 - 1.21
 - **Java Version**: 16+
-- **Dependencies**: SysEngine, PacketEvents
+- **Dependencies**: [SysEngine](https://github.com/SplitBN/SYSEngine/releases), [PacketEvents](https://www.spigotmc.org/resources/packetevents-api.80279/)
 
 ---
 
