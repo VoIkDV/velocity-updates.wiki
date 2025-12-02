@@ -1286,7 +1286,9 @@ public class ProgressBooster implements Listener {
 |---------|------------|-------------|
 | `/masks give <player> <mask> [level]` | `velocitymasks.commands.give` | Give a mask to a player |
 | `/masks givemysterymask <player> <mask> [level]` | `velocitymasks.commands.givemysterymask` | Give a mystery mask to a player |
-| `/masks reload` | `masks.reload` | Reload configuration |
+| `/masks reload` | `velocitymasks.commands.reload` | Reload configuration |
+| `/masks listeffects` | `velocitymasks.commands.listeffects` | List loaded effects |
+| `/masks listmissions` | `velocitymasks.commands.listmissions` | List loaded missions |
 
 ### Permissions
 
@@ -1295,5 +1297,7 @@ public class ProgressBooster implements Listener {
 | `velocitymasks.commands.give` | Allow giving masks to players |
 | `velocitymasks.commands.givemysterymask` | Allow giving of mystery masks to players |
 | `velocitymasks.commands.reload` | Allow reloading the plugin |
+| `velocitymasks.commands.listeffects` | Allows viewing loaded effects |
+| `velocitymasks.commands.listmissions` | Allows viewing loaded missions |
 
 ---
