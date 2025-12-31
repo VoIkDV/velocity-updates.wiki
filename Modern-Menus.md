@@ -53,7 +53,7 @@ ModernMenus requires the following plugins to function:
    width: 4
    height: 3
     ```
-    This defines a screen that is 4 blocks wide and 3 blocks tall.
+   This defines a screen that is 4 blocks wide and 3 blocks tall.
 
 2. **Place the Screen**:
    Stand in-game where you want the screen.
@@ -73,8 +73,12 @@ ModernMenus requires the following plugins to function:
 | Command | Permission | Description |
 |---------|------------|-------------|
 | `/modernmenus create <id> <configId>` | `modernmenus.admin` | Creates a new screen at your location. |
-| `/modernmenus reload` | `modernmenus.admin` | Reloads all configurations. |
+| `/modernmenus remove <id>` | `modernmenus.admin` | Permanently removes a screen. |
+| `/modernmenus restart <id>` | `modernmenus.admin` | Restarts/Respawns a specific screen. |
+| `/modernmenus tp <id>` | `modernmenus.admin` | Teleports you to the location of a screen. |
 | `/modernmenus list` | `modernmenus.admin` | Lists all active screens. |
+| `/modernmenus near` | `modernmenus.admin` | Lists screens near your location sorted by distance. |
+| `/modernmenus reload` | `modernmenus.admin` | Reloads all configurations. |
 
 ---
 
@@ -176,6 +180,42 @@ Changes the image based on PlaceholderAPI conditions.
     - condition: "%player_online_status%=yes"
       path: "status/online.png"
 ```
+#### 5. Leaderboard Layer
+Draws multiple rows of text to create dynamic leaderboards. Automatically updates if placeholders change.
+
+```yaml
+- type: leaderboard
+  start_rank: 1      # Starting rank number (e.g. 1)
+  end_rank: 10       # Ending rank number (e.g. 10)
+  row_height: 45     # Pixels height per row
+  
+  columns:
+    # Column 1: Rank Number
+    - text: "#{rank}"
+      x: 0
+      font: "fonts/Kenney Future.ttf"
+      size: 24
+      color: "#8a0126" # Default color
+      rank_colors:     # Override color for specific ranks
+        1: "#f5d611"   # Gold
+        2: "#94938f"   # Silver
+        3: "#967429"   # Bronze
+
+    # Column 2: Player Name (using PlaceholderAPI)
+    - text: "%fish_top_name_{rank}%"
+      x: 110
+      font: "fonts/Kenney Future.ttf"
+      size: 24
+      color: "#FFFFFF"
+      
+    # Column 3: Score
+    - text: "%fish_top_score_{rank}%"
+      x: 450
+      font: "fonts/Kenney Future.ttf"
+      size: 24
+      color: "#FFFFFF"
+      centered: true   # Centers text at the X position
+```
 
 ### Actions
 Triggered when a player clicks a button.
@@ -211,35 +251,35 @@ This allows for things like:
 
 ```yaml
 buttons:
-  my_btn:
-    x: 100
-    y: 100
-    width: 200
-    height: 80
-    
-    # Standard layers (Always visible)
-    layers:
-      - type: shape
-        fill: "#333333"
-        radius: 12
-    
-    # Hover layers (Visible only on hover)
-    hover_layers:
-      # 1. Semi-transparent tint overlay
-      - type: shape
-        fill: "#801e001e" # ARGB generic format often supported, or just standard hex
-        radius: 12
-        width: 200
-        height: 80
-      
-      # 2. Text that appears on hover
-      - type: text
-        text: "CLICK TO OPEN"
-        font: "fonts/Kenney Future.ttf"
-        size: 18
-        color: "#FFFFFF"
-        align: "CENTER"
-        offsetY: 30
+   my_btn:
+      x: 100
+      y: 100
+      width: 200
+      height: 80
+
+      # Standard layers (Always visible)
+      layers:
+         - type: shape
+           fill: "#333333"
+           radius: 12
+
+      # Hover layers (Visible only on hover)
+      hover_layers:
+         # 1. Semi-transparent tint overlay
+         - type: shape
+           fill: "#801e001e" # ARGB generic format often supported, or just standard hex
+           radius: 12
+           width: 200
+           height: 80
+
+         # 2. Text that appears on hover
+         - type: text
+           text: "CLICK TO OPEN"
+           font: "fonts/Kenney Future.ttf"
+           size: 18
+           color: "#FFFFFF"
+           align: "CENTER"
+           offsetY: 30
 ```
 
 ### Conditional Logic
@@ -248,12 +288,12 @@ Execute actions or change visuals based on data.
 #### Conditional Actions
 ```yaml
 actions:
-  - "[if] %vault_eco_balance%>=1000"
-  - "[message] &aPurchase successful!"
-  - "[console] eco take %player_name% 1000"
-  - "[else]"
-  - "[message] &cNot enough money!"
-  - "[endif]"
+   - "[if] %vault_eco_balance%>=1000"
+   - "[message] &aPurchase successful!"
+   - "[console] eco take %player_name% 1000"
+   - "[else]"
+   - "[message] &cNot enough money!"
+   - "[endif]"
 ```
 
 #### Supported Operators
